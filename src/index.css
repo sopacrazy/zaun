@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-volt: #CCFF00;
+  --color-ink: #0A0A0A;
+  --color-paper: #F5F5F5;
+  --color-border: rgba(245, 245, 245, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-paper font-sans antialiased selection:bg-volt selection:text-ink;
+  }
+}
+
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+}
+
+.brutal-border {
+  @apply border border-paper/10;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px var(--color-paper);
+  color: transparent;
+}
+
+.volt-btn {
+  @apply bg-volt text-ink font-black uppercase tracking-tighter px-8 py-4 transition-transform hover:-translate-y-1 active:translate-y-0;
+}
+
+.rail-text {
+  writing-mode: vertical-rl;
+  @apply text-[10px] uppercase tracking-[0.3em] font-mono opacity-30;
+}
