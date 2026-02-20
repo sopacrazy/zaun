@@ -1,6 +1,16 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ExternalLink, Layout, Smartphone, Monitor } from 'lucide-react';
+import {
+    ArrowLeft,
+    ShoppingCart,
+    GraduationCap,
+    Bike,
+    Building2,
+    Newspaper,
+    BarChart3,
+    ChevronRight,
+    Clock
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const projects = [
@@ -9,48 +19,66 @@ const projects = [
         title: "E-commerce Premium",
         category: "Vendas Online",
         type: "Web Store",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
-        desc: "Plataforma completa com checkout otimizado e painel administrativo."
+        icon: ShoppingCart,
+        color: "from-emerald-900/40 to-emerald-950/60",
+        accent: "#22c55e",
+        highlights: ["Carrinho de Compras", "Checkout Otimizado", "Painel Administrativo", "Catálogo de Produtos"],
+        desc: "Plataforma completa com checkout otimizado e painel administrativo para lojas online."
     },
     {
         id: 2,
         title: "Sistema Escolar",
         category: "Gestão",
         type: "SaaS",
-        image: "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?q=80&w=2672&auto=format&fit=crop",
-        desc: "Controle de notas, frequências e comunicação integrada com pais."
+        icon: GraduationCap,
+        color: "from-blue-900/40 to-blue-950/60",
+        accent: "#3b82f6",
+        highlights: ["Controle de Notas", "Frequência Online", "Chat com Pais", "Calendário Escolar"],
+        desc: "Controle de notas, frequências e comunicação integrada entre escola e família."
     },
     {
         id: 3,
         title: "App de Delivery",
         category: "Mobile",
         type: "Progressive Web App",
-        image: "https://images.unsplash.com/photo-1526367793999-3414097a270d?q=80&w=2670&auto=format&fit=crop",
-        desc: "Interface rápida e fluida para pedidos em tempo real."
+        icon: Bike,
+        color: "from-orange-900/40 to-orange-950/60",
+        accent: "#f97316",
+        highlights: ["Rastreamento ao Vivo", "Pedido em Tempo Real", "Mapa Interativo", "Avaliações"],
+        desc: "Interface rápida e fluida para pedidos com rastreamento de entrega em tempo real."
     },
     {
         id: 4,
         title: "Landing Page Imobiliária",
         category: "Conversão",
         type: "One Page",
-        image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2573&auto=format&fit=crop",
-        desc: "Design focado em captura de leads e apresentação de empreendimentos."
+        icon: Building2,
+        color: "from-purple-900/40 to-purple-950/60",
+        accent: "#a855f7",
+        highlights: ["Galeria de Imóveis", "Formulário de Lead", "Tour Virtual", "Mapa de Localização"],
+        desc: "Design focado em captura de leads e apresentação profissional de empreendimentos."
     },
     {
         id: 5,
         title: "Portal de Notícias",
         category: "Conteúdo",
         type: "CMS Customizado",
-        image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2670&auto=format&fit=crop",
-        desc: "Sistema escalável para alta demanda de tráfego e conteúdo."
+        icon: Newspaper,
+        color: "from-red-900/40 to-red-950/60",
+        accent: "#ef4444",
+        highlights: ["Publicação Rápida", "Categorias e Tags", "SEO Automático", "Alto Tráfego"],
+        desc: "Sistema escalável para publicação de conteúdo com alta demanda de tráfego."
     },
     {
         id: 6,
         title: "Dashboard Financeiro",
         category: "Business Intelligence",
         type: "Web App",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop",
-        desc: "Visualização de dados complexos em tempo real com relatórios automáticos."
+        icon: BarChart3,
+        color: "from-yellow-900/40 to-yellow-950/60",
+        accent: "#eab308",
+        highlights: ["Gráficos Interativos", "Relatórios PDF", "Dados em Tempo Real", "Multi-usuário"],
+        desc: "Visualização de dados complexos em tempo real com geração de relatórios automáticos."
     }
 ];
 
@@ -80,7 +108,7 @@ const Portfolio = () => {
                         animate={{ opacity: 1, y: 0 }}
                         className="font-mono text-xs uppercase tracking-widest text-volt mb-4 block"
                     >
-                        Showcase
+                        O que fazemos
                     </motion.span>
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
@@ -88,66 +116,87 @@ const Portfolio = () => {
                         transition={{ delay: 0.1 }}
                         className="font-display text-6xl md:text-8xl font-black uppercase leading-none tracking-tighter mb-8"
                     >
-                        Projetos <br /> <span className="text-stroke">Selecionados.</span>
+                        Nossas <br /> <span className="text-stroke">Especialidades.</span>
                     </motion.h1>
-                    <motion.p
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="max-w-2xl text-lg text-paper/60 leading-relaxed"
+                        className="flex flex-col sm:flex-row items-start sm:items-center gap-4"
                     >
-                        Nesta seção você encontra exemplos de sistemas e websites que demonstram nosso padrão de qualidade, performance e design.
-                    </motion.p>
+                        <p className="max-w-2xl text-lg text-paper/60 leading-relaxed">
+                            Conheça os tipos de projetos que desenvolvemos. Cases reais em breve.
+                        </p>
+                        <div className="flex items-center gap-2 border border-volt/40 text-volt font-mono text-[10px] uppercase tracking-widest px-4 py-2 whitespace-nowrap">
+                            <Clock className="w-3 h-3" />
+                            Cases em Breve
+                        </div>
+                    </motion.div>
                 </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project, idx) => (
-                        <motion.div
-                            key={project.id}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="group"
-                        >
-                            <div className="relative aspect-video overflow-hidden brutal-border mb-6">
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projects.map((project, idx) => {
+                        const Icon = project.icon;
+                        return (
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 30 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: idx * 0.08 }}
+                                className="brutal-border p-8 group hover:border-volt/40 transition-all duration-500 flex flex-col gap-6 relative overflow-hidden"
+                            >
+                                {/* Background gradient */}
+                                <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+
+                                {/* Content */}
+                                <div className="relative z-10 flex flex-col gap-6 h-full">
+                                    {/* Icon + Category */}
+                                    <div className="flex items-start justify-between">
+                                        <div className="w-14 h-14 brutal-border flex items-center justify-center group-hover:border-volt/30 transition-colors">
+                                            <Icon className="w-7 h-7" style={{ color: project.accent }} />
+                                        </div>
+                                        <span className="font-mono text-[10px] uppercase tracking-widest text-paper/30 border border-paper/10 px-3 py-1">
+                                            {project.type}
+                                        </span>
+                                    </div>
+
+                                    {/* Title */}
+                                    <div>
+                                        <span className="font-mono text-[10px] uppercase tracking-widest text-paper/40 block mb-2">
+                                            {project.category}
+                                        </span>
+                                        <h3 className="font-display text-2xl font-black uppercase leading-none group-hover:text-volt transition-colors">
+                                            {project.title}
+                                        </h3>
+                                    </div>
+
+                                    {/* Description */}
+                                    <p className="text-sm text-paper/60 leading-relaxed">{project.desc}</p>
+
+                                    {/* Highlights */}
+                                    <ul className="space-y-2 mt-auto">
+                                        {project.highlights.map((h, i) => (
+                                            <li key={i} className="flex items-center gap-2 text-xs text-paper/50 font-mono uppercase tracking-wide">
+                                                <ChevronRight className="w-3 h-3 text-volt flex-shrink-0" />
+                                                {h}
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    {/* Coming soon badge */}
                                     <a
                                         href="https://wa.me/5591984497134"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="volt-btn flex items-center gap-2"
+                                        className="volt-btn text-xs py-3 px-6 text-center mt-2"
                                     >
-                                        Ver Demonstração <ExternalLink className="w-4 h-4" />
+                                        Quero esse tipo de sistema
                                     </a>
                                 </div>
-                                <div className="absolute top-4 right-4 flex gap-2">
-                                    <div className="bg-ink/80 backdrop-blur-md p-2 rounded-full border border-paper/10">
-                                        <Monitor className="w-4 h-4 text-paper/60" />
-                                    </div>
-                                    <div className="bg-ink/80 backdrop-blur-md p-2 rounded-full border border-paper/10">
-                                        <Smartphone className="w-4 h-4 text-paper/60" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="flex flex-col gap-2">
-                                <div className="flex justify-between items-start">
-                                    <div>
-                                        <h3 className="font-display text-2xl font-black uppercase group-hover:text-volt transition-colors">{project.title}</h3>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-paper/40">{project.type} // {project.category}</span>
-                                    </div>
-                                    <Layout className="w-5 h-5 text-volt" />
-                                </div>
-                                <p className="text-sm text-paper/60 leading-relaxed mt-2">{project.desc}</p>
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.div>
+                        );
+                    })}
                 </div>
 
                 {/* CTA */}
